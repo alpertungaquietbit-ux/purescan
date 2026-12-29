@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="documents"
+        path="pdfs/" />
+    <files-path
+        name="pages"
+        path="pages/" />
+    <files-path
+        name="signatures"
+        path="signatures/" />
+    <files-path
+        name="internal_root"
+        path="." />
+    <cache-path
+        name="shared_cache"
+        path="." />
+</paths>

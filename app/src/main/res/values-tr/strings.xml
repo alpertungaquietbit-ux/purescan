@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Navigation -->
+    <string name="nav_documents">Belgeler</string>
+    <string name="nav_tools">Araçlar</string>
+    <string name="action_scan_now">Tara</string>
+    <string name="action_settings">Ayarlar</string>
+
+    <!-- Documents Screen -->
+    <string name="search_documents_hint">Belgelerde ara…</string>
+    <string name="sort_by">Sırala</string>
+    <string name="sort_date_desc">Tarih (En Yeni)</string>
+    <string name="sort_name_asc">İsim (A–Z)</string>
+    <string name="sort_size_desc">Boyut (En Büyük)</string>
+    <string name="folder_all">Tüm Belgeler</string>
+    <string name="action_new_folder">Yeni Klasör</string>
+    <string name="new_folder_dialog_title">Klasör Oluştur</string>
+    <string name="folder_name_label">Klasör adı</string>
+    <string name="action_rename">Yeniden Adlandır</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_move_to_folder">Klasöre Taşı</string>
+    <string name="action_save_copy_to_device">Farklı Klasöre Kaydet…</string>
+    <string name="saved_copy_success">PDF kopyası seçilen klasöre kaydedildi</string>
+    <string name="action_share">Paylaş</string>
+    <string name="empty_documents_title">Henüz taranmış belge yok</string>
+    <string name="empty_documents_subtitle">Fatura, sözleşme veya notlarınızı çevrimdışı taramak için aşağıdaki kamera butonuna dokunun — sıfır reklam, sıfır filigran.</string>
+    <string name="empty_documents_cta">İlk Taramayı Başlat</string>
+    <plurals name="pages_count_format">
+        <item quantity="one">%1$d sayfa</item>
+        <item quantity="other">%1$d sayfa</item>
+    </plurals>
+    <string name="encrypted_badge">Şifreli</string>
+
+    <!-- Tools Screen -->
+    <string name="tools_title">PDF Araç Kutusu</string>
+    <string name="tools_subtitle" formatted="false">%100 çevrimdışı, cihaz içi PDF araçları</string>
+    <string name="tool_merge_title">PDF Birleştir</string>
+    <string name="tool_merge_desc">Birden fazla PDF dosyasını seçip sırayla tek PDF yapın</string>
+    <string name="tool_split_title">PDF Böl</string>
+    <string name="tool_split_desc">Sayfa aralığına veya tekil sayfalara göre ayırın</string>
+    <string name="tool_compress_title">PDF Sıkıştır</string>
+    <string name="tool_compress_desc">Düşük, Orta veya Yüksek modlarla dosya boyutunu küçültün</string>
+    <string name="tool_image_to_pdf_title">Görselden PDF\'e</string>
+    <string name="tool_image_to_pdf_desc">Galerideki fotoğraflardan temiz PDF oluşturun</string>
+    <string name="tool_ocr_title">Toplu OCR</string>
+    <string name="tool_ocr_desc">Çok sayfalı PDF\'lerden çevrimdışı metin çıkarın</string>
+    <string name="tool_security_title">Şifrele / Kilit Aç</string>
+    <string name="tool_security_desc">PDF\'i parola ile kilitleyin veya bilinen şifreyi kaldırın</string>
+    <string name="pro_badge">PRO</string>
+    <string name="pro_required_title">PureScan Pro Özelliği</string>
+    <string name="pro_required_desc">Toplu OCR, PDF Şifreleme, Otomatik İsimlendirme Şablonları, Gerçek OLED Siyah mod ve özel ikonları tek seferlik satın alımla kalıcı olarak açın. Abonelik yok.</string>
+    <string name="action_unlock_pro">Pro\'yu Aç (Tek Seferlik)</string>
+
+    <!-- Tool Actions & Sheets -->
+    <string name="merge_select_pdfs">Birleştirilecek PDF\'leri Seçin</string>
+    <string name="merge_order_hint">Birleştirmeden önce dosya sırasını oklarla değiştirebilirsiniz</string>
+    <string name="action_merge_create">Tek PDF Olarak Birleştir</string>
+    <string name="output_filename_label">Belge adı</string>
+    <string name="split_mode_range">Sayfa Aralığı</string>
+    <string name="split_mode_single">Tekil Sayfalar</string>
+    <string name="split_range_hint" tools:ignore="TypographyDashes">Sayfalar (örn. 1-3, 5)</string>
+    <string name="action_split_create">PDF\'i Böl</string>
+    <string name="compress_level_low">Düşük (Yüksek Kalite)</string>
+    <string name="compress_level_medium">Orta (Dengeli)</string>
+    <string name="compress_level_high">Yüksek (En Küçük Boyut)</string>
+    <string name="compress_result_comparison">Önce: %1$s → Sonra: %2$s (%%%3$d tasarruf)</string>
+    <string name="action_compress_now">PDF\'i Sıkıştır</string>
+    <string name="ocr_result_title">Çıkarılan Metin</string>
+    <string name="ocr_empty_text">Bu sayfalarda okunabilir metin algılanamadı.</string>
+    <string name="action_copy_text">Metni Kopyala</string>
+    <string name="action_share_text">Metni Paylaş</string>
+    <string name="copied_to_clipboard">Panoya kopyalandı</string>
+    <string name="security_mode_encrypt">PDF Şifrele</string>
+    <string name="security_mode_unlock">Şifre Kaldır</string>
+    <string name="password_label">Parola</string>
+    <string name="action_encrypt_pdf">PDF\'i Kilitle</string>
+    <string name="action_unlock_pdf">Parolayı Kaldır</string>
+
+    <!-- Document Editor Screen -->
+    <string name="editor_title">Sayfaları Düzenle</string>
+    <string name="action_add_page_camera">Sayfa Tara</string>
+    <string name="action_add_page_gallery">Görsel Ekle</string>
+    <string name="action_rotate_90">90° Döndür</string>
+    <string name="action_delete_page">Sayfayı Sil</string>
+    <string name="action_move_left">Öne Taşı</string>
+    <string name="action_move_right">Sona Taşı</string>
+    <string name="filter_original">Orijinal</string>
+    <string name="filter_bw">S/B Belge</string>
+    <string name="filter_grayscale">Gri Ton</string>
+    <string name="contrast_label">Kontrast</string>
+    <string name="action_save_pdf">PDF Kaydet</string>
+    <string name="save_sheet_title">PDF Olarak Kaydet</string>
+    <string name="select_folder_label">Klasör</string>
+    <string name="quality_label">PDF Kalitesi</string>
+    <string name="quality_standard">Standart</string>
+    <string name="quality_high">Yüksek</string>
+    <string name="quality_max">Maksimum</string>
+
+    <!-- PDF Viewer Screen -->
+    <string name="viewer_page_indicator">Sayfa %1$d / %2$d</string>
+    <string name="action_sign">İmza</string>
+    <string name="action_compress">Sıkıştır</string>
+    <string name="action_edit_pages">Düzenle</string>
+    <string name="viewer_locked_title">Parola Korumalı PDF</string>
+    <string name="viewer_unlock_prompt">Bu belgeyi görüntülemek için parolayı girin</string>
+
+    <!-- Signature Screen -->
+    <string name="signature_title">İmza Ekle</string>
+    <string name="signature_draw_hint">Aşağıdaki alana parmağınızla imzanızı çizin</string>
+    <string name="action_clear_canvas">Temizle</string>
+    <string name="action_save_signature">İmzayı Kaydet</string>
+    <string name="saved_signatures_title">Kayıtlı İmzalar</string>
+    <string name="signature_scale_label">İmza Boyutu</string>
+    <string name="signature_position_hint">Konumlandırmak için imzayı sayfa önizlemesi üzerinde sürükleyin</string>
+    <string name="action_apply_signature">Sayfaya Uygula</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_appearance_section">Görünüm</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_oled_pro">Gerçek OLED Siyah</string>
+    <string name="app_icon_title">Uygulama İkonu</string>
+    <string name="icon_default">Zümrüt</string>
+    <string name="icon_oled">OLED Siyah</string>
+    <string name="icon_classic">Blueprint</string>
+    <string name="settings_defaults_section">Tarama ve Dosyalar</string>
+    <string name="storage_location_title">Kayıt Konumu: Documents/PureScan</string>
+    <string name="storage_location_desc">Tüm PDF\'leriniz otomatik olarak Dahili Depolama / Documents / PureScan klasörüne kaydedilir; Dosyalarım uygulamasından veya USB ile bilgisayardan doğrudan erişebilirsiniz.</string>
+    <string name="action_sync_public_folder">Tüm PDF\'leri Documents/PureScan\'e Eşitle</string>
+    <plurals name="sync_public_folder_done">
+        <item quantity="one">Documents/PureScan klasörüne eşitlendi (%1$d dosya)</item>
+        <item quantity="other">Documents/PureScan klasörüne eşitlendi (%1$d dosya)</item>
+    </plurals>
+    <string name="default_quality_title">Varsayılan PDF Kalitesi</string>
+    <string name="naming_template_title">Otomatik İsimlendirme Şablonu</string>
+    <string name="naming_template_hint">Değişkenler: {YYYY}, {MM}, {DD}, {YYYY-MM-DD}, {HHmm}, {N}</string>
+    <string name="naming_template_preview">Önizleme: %1$s</string>
+    <string name="language_title">Dil</string>
+    <string name="lang_system">Sistem Varsayılanı</string>
+    <string name="lang_tr">Türkçe</string>
+    <string name="lang_en">English</string>
+    <string name="pro_card_title">Pro\'yu Aç (Tek Seferlik)</string>
+    <string name="pro_card_unlocked">PureScan Pro Aktif — Teşekkürler!</string>
+    <string name="pro_card_desc">Toplu OCR, PDF Şifreleme/Kilit Açma, Otomatik İsimlendirme Şablonları, Gerçek OLED Siyah mod ve özel ikonlar. Bir kez ödeyin, ömür boyu kullanın.</string>
+    <string name="action_buy_pro">Pro\'yu Aç</string>
+    <string name="action_restore_purchases">Satın Alımı Geri Yükle</string>
+    <string name="tip_coffee_title">Bana Bir Kahve Ismarla</string>
+    <string name="tip_coffee_desc">QuietBit Studio\'nun bağımsız ve reklamsız yazılım geliştirmesini destekleyin.</string>
+    <string name="action_tip_coffee">Destek Ol</string>
+    <string name="thank_you_coffee">QuietBit Studio\'ya desteğiniz için teşekkürler!</string>
+    <string name="privacy_pledge_title">Gizlilik Sözü — Verileriniz Cihazdan Çıkmaz</string>
+    <string name="privacy_pledge_body" formatted="false">PureScan %100 çevrimdışı çalışır. Bulut sunucu yok, reklam SDK\'sı yok, analitik izleyici yok, filigran yok. Tüm tarama, PDF işleme ve OCR adımları yalnızca kendi telefonunuzda gerçekleşir.</string>
+
+    <!-- Common -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_confirm">Onayla</string>
+    <string name="status_processing">İşleniyor…</string>
+    <string name="error_wrong_password">Hatalı PDF parolası</string>
+    <string name="error_scanner_unavailable">Tarayıcı bu cihazda kullanılamıyor; galeriden görsel seçebilirsiniz</string>
+</resources>
