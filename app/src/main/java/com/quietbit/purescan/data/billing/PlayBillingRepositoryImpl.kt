@@ -14,10 +14,6 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
-import com.android.billingclient.api.acknowledgePurchase
-import com.android.billingclient.api.consumePurchase
-import com.android.billingclient.api.queryProductDetails
-import com.android.billingclient.api.queryPurchasesAsync
 import com.quietbit.purescan.BuildConfig
 import com.quietbit.purescan.domain.model.BillingEvent
 import com.quietbit.purescan.domain.repository.BillingRepository
@@ -86,11 +82,9 @@ class PlayBillingRepositoryImpl @Inject constructor(
             billingClient.startConnection(object : BillingClientStateListener {
                 override fun onBillingSetupFinished(result: BillingResult) {
                     if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                        scope.launch {
-                            refreshProductDetails()
-                            checkOwnedPurchases(silent = true)
-                            onConnected?.invoke()
-                        }
+                        refreshProductDetails()
+                        checkOwnedPurchases(silent = true)
+                        onConnected?.invoke()
                     }
                 }
 
@@ -99,7 +93,7 @@ class PlayBillingRepositoryImpl @Inject constructor(
         }
     }
 
-    private suspend fun refreshProductDetails() {
+    private fun refreshProductDetails() {
         if (!billingClient.isReady) return
         val productList = listOf(PRODUCT_PRO_LIFETIME, PRODUCT_TIP_COFFEE).map { productId ->
             QueryProductDetailsParams.Product.newBuilder()
@@ -108,15 +102,16 @@ class PlayBillingRepositoryImpl @Inject constructor(
                 .build()
         }
         val params = QueryProductDetailsParams.newBuilder().setProductList(productList).build()
-        val detailsResult = billingClient.queryProductDetails(params)
-        if (detailsResult.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-            detailsResult.productDetailsList?.forEach { details ->
-                productDetailsMap[details.productId] = details
-                val price = details.oneTimePurchaseOfferDetails?.formattedPrice.orEmpty()
-                if (details.productId == PRODUCT_PRO_LIFETIME && price.isNotBlank()) {
-                    _proFormattedPrice.value = price
-                } else if (details.productId == PRODUCT_TIP_COFFEE && price.isNotBlank()) {
-                    _coffeeFormattedPrice.value = price
+        billingClient.queryProductDetailsAsync(params) { billingResult, queryResult ->
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                queryResult.productDetailsList.forEach { details ->
+                    productDetailsMap[details.productId] = details
+                    val price = details.oneTimePurchaseOfferDetails?.formattedPrice.orEmpty()
+                    if (details.productId == PRODUCT_PRO_LIFETIME && price.isNotBlank()) {
+                        _proFormattedPrice.value = price
+                    } else if (details.productId == PRODUCT_TIP_COFFEE && price.isNotBlank()) {
+                        _coffeeFormattedPrice.value = price
+                    }
                 }
             }
         }
@@ -164,29 +159,32 @@ class PlayBillingRepositoryImpl @Inject constructor(
             _events.emit(BillingEvent.PurchasesRestored)
         } else {
             connectIfNeeded {
-                scope.launch { checkOwnedPurchases(silent = false) }
+                checkOwnedPurchases(silent = false)
             }
         }
     }
 
-    private suspend fun checkOwnedPurchases(silent: Boolean) {
+    private fun checkOwnedPurchases(silent: Boolean) {
         if (!billingClient.isReady) return
         val params = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.INAPP)
             .build()
-        val result = billingClient.queryPurchasesAsync(params)
-        if (result.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-            var restoredPro = false
-            for (purchase in result.purchasesList) {
-                if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
-                    handleVerifiedPurchase(purchase, emitEvent = false)
-                    if (purchase.products.contains(PRODUCT_PRO_LIFETIME)) {
-                        restoredPro = true
+        billingClient.queryPurchasesAsync(params) { billingResult, purchasesList ->
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                scope.launch {
+                    var restoredPro = false
+                    for (purchase in purchasesList) {
+                        if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
+                            handleVerifiedPurchase(purchase, emitEvent = false)
+                            if (purchase.products.contains(PRODUCT_PRO_LIFETIME)) {
+                                restoredPro = true
+                            }
+                        }
+                    }
+                    if (restoredPro && !silent) {
+                        _events.emit(BillingEvent.PurchasesRestored)
                     }
                 }
-            }
-            if (restoredPro && !silent) {
-                _events.emit(BillingEvent.PurchasesRestored)
             }
         }
     }
@@ -216,7 +214,7 @@ class PlayBillingRepositoryImpl @Inject constructor(
                 val ackParams = AcknowledgePurchaseParams.newBuilder()
                     .setPurchaseToken(purchase.purchaseToken)
                     .build()
-                billingClient.acknowledgePurchase(ackParams)
+                billingClient.acknowledgePurchase(ackParams) { _ -> }
             }
             settingsRepository.setProUnlocked(true)
             if (emitEvent) {
@@ -228,7 +226,7 @@ class PlayBillingRepositoryImpl @Inject constructor(
             val consumeParams = ConsumeParams.newBuilder()
                 .setPurchaseToken(purchase.purchaseToken)
                 .build()
-            billingClient.consumePurchase(consumeParams)
+            billingClient.consumeAsync(consumeParams) { _, _ -> }
             if (emitEvent) {
                 _events.emit(BillingEvent.CoffeeTipSent)
             }

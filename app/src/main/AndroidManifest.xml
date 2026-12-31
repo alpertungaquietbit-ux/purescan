@@ -18,7 +18,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PureScan"
-        tools:targetApi="35">
+        tools:targetApi="36">
 
         <!-- Preload offline OCR model awareness metadata -->
         <meta-data
